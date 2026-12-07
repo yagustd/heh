@@ -160,3 +160,29 @@ les permissions se transmettent generalement de dossier parent en fils
 	- zone inverse et enregistrement pointeur du serveur
 
 
+
+## notes supp en rapport avc l'examen  blanc fait par claude
+
+les etapes à suivre pour le dhcp apres que on a mis en place son scope est de definire les scope options avc tt ce qui est dns serv et routers etc, il semble que c'est possible à definir directement apres que le scope soit definit(on nous donne l'option de modifier les parametres de scope)
+ensuite faut ajouter des classe et polices:
+on defini en fonction de ce que on nous demande, ici on veut que les visiteurs soit connecté à un routeur à bas debit et le reste à haut debit, donc on definit 2 classes 'haut' et 'bas'
+ensuite on determine les policies, on va laisser toutes les adresses dans cette policy, puis on va mettre le bon low bandwith routeur
+ici il faut tester sur le client:
+remettre le ip adressing comme dynamique et ensuite ipconfig /release et /renew.
+pour verifier si les differentes classes fonctionnent il faut ipconfig /setclassid "Ethernet" *nom en ascii de la classe* 
+
+ok pour le dns c'est simple, dans reverse lookup creer une nouvelle zone avc l'adresse ip de notre server dns et puis dans celui ci le pointer
+
+pour un eventuel server web faut ajouter dans la partie forward lookup zone un hote en right cliquant le nom de notre entreprise.lan en y ajoutant web et notre adresse ip.  pour que on a un site web style www, faut ajouter un alias en suivant la mm procedure
+ici faut tester: nslookup le site web et l'adresse du server dns 
+
+dans une des consignes de claude est de:
+9) Le service informatique doit pouvoir administrer le serveur à distance (bureau à distance), de façon sécurisée.
+10) **[Bonus]** Les noms de l'entreprise doivent être protégés contre la falsification.
+
+pour faire le 9:
+on doit activer d'abord le rdp (ez) et cocher :
+"require devices to use network level bla bla"
+
+pour le 10:
+aller juste dans la forward lookup zone, puis sign
