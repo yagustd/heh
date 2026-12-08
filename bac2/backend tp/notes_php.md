@@ -214,3 +214,7 @@ pour rendre un element clickable sur html on va juste ajouter <a></a>
 
 à l'etape 5 on demande d'utiliser le parametre get, ce param est ajouté à la fin d'un url pour indiquer à une page à qui on se refere.
 la valeur est associé au une clé: $_GET['id_pet'];
+
+
+ à l'examen pratique et ecrit exos sur sql et php, pour la selectionn avc d'autre chose de plus
+ 
