@@ -159,23 +159,37 @@ donc si on garde que cette partie commune on aura:
 - pour les reseau extremité: lorsque le routeur de sortie n'as que un seul point de sortie vers d'autre reseau
 - pour definir une route par defaut
 
-## exo claude
-Des utilisateurs disent que l'accès à 10.30.0.0/24 est devenu lent. Les liens sont en /30.
+# ACCESS CONTROL LIST (ACL)
+une acl est composé de ace (acces control entry) qui comprends des criteres corresondants au contenu de l'entete du paquet et instruction de permit or deny ou log du paquet
+acl lue sequentiellement -> l'ordre compte, la derniere instruction est un deny, si 0 correspondances alors paquet jete
+### routeurs et switch
+- un seul acl par interface, sens et protocol
+- par defaut pas de acl config donc tt le trafic est autorisé
+### pq utiliser des acl?
+- filtrage du trafic
+- qos : meilleures perf du reseau
+- nat
+*2 types de acl*
+- standard: autorise/ refuse sur base de addr ip source(filtre couche 3 seul)
+- entendue: filtre niveau de la couche 3 et 4
+### filtrage trafic
+sur les paquets entrants: acl appliquée avant redirection vers la bonne interface de sortie
+sur les sortant: redirigées vers la bonne interface puis traité par acl sortants
+regle de base: acl standard placeé le plus pres de la destination et acl etendue le plus proche de source du trafic à filtrer
+### id d'un acl
+- numeroté: pour les petit reseaux et plage varie selon acl standard ( 1-99 et 1300-1999) ou etendue ( 1-99 et 1300-1999)
+- nommées: pour id la fonction d'une acl, plus simple l'ajout ou supp de instructions
+en ipv6 on a que des acl nommé
+### genmask
+chaine de 32 bits utilisé par routeurs pour trouver une correspondance à l'adresse ipv4
+comment le trouver?  255.255.255.255 xor masque sous reseau
+debut+genmask= fin plage des adresses de la regle
+### comment creer une acl 
+numeoté : acces-list {numéro} {permit|deny|remark (10caractères max)} {host|source|any}[log]
+exemple: access-list 12 permit 192.168.1.0 0.0.0.255 
 
-R1# show running-config | include ip route
-ip route 10.30.0.0 255.255.255.0 10.0.0.2
-ip route 10.30.0.0 255.255.255.0 10.0.0.6 200
+nommée: ip access-list [ standard | extended ] Name
+[permit | deny | remark] {host | source [source-wildcard] | any } [ log ]
 
-R1# show ip interface brief
-Interface   IP-Address    OK? Method  Status                  Protocol
-Gi0/0       10.0.0.1      YES manual  administratively down   down
-Gi0/1       10.0.0.5      YES manual  up                      up
-Gi0/2       192.168.1.1   YES manual  up                      up
-a) Quelle ligne show ip route affiche-t-il pour 10.30.0.0/24 en ce moment ?
-    S 10.30.0.0/24 [0/?] via 10.0.0.2
-    C 10.0.0.1/30 is directly connected, Gi0/0   
-b) Quelle est la cause, et comment la répares-tu ?
-vu que les ip route que on ajoute il y en a une de depannage qui a ete ecrasé par la principale rien ne va vu que la route est admin down et je crois que c'est à cause du fait que l'admin n'as pas mis no shutdown. je dirai que je vais retaper les meme commandes suivies de no shutdow,
-c) Une fois réparé, qu'est-ce qui change dans la table ?
-rien just tout sera up?
+remarque une fois que m'acl est crée il faut l'associer à une interface et specifier si c'est un filtrage entrant ou sortant par ip acces-group {acces-list-number|name} {in|out}
 
