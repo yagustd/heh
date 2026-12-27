@@ -103,7 +103,6 @@ if else comme dans java
 il y a le super short:
 condition?vrai:faux -> si la condition est vraie l'operateur renvoie la valeur avant le ":" sinon valeur apres$
 isset($_POST['login']) ? $_POST['login'] : null;
-
 ## OOP
 $this->reference equivalent à this.reference en java par exempleo
 
